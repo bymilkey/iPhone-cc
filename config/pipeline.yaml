@@ -1,0 +1,34 @@
+orchestrator:
+  model: claude-opus-4-6
+  max_tokens: 16000
+  thinking: adaptive        # "adaptive" enables thinking, "disabled" turns it off
+  system_prompt: null       # null = use default from config/prompts.py
+
+workers:
+  web_search:
+    model: claude-sonnet-4-6
+    max_tokens: 4096
+    tools: [web_search]
+    system_prompt: null
+
+  file_reader:
+    model: claude-sonnet-4-6
+    max_tokens: 4096
+    tools: [file_reader]
+    system_prompt: null
+
+  summarizer:
+    model: claude-sonnet-4-6
+    max_tokens: 4096
+    tools: [summarizer]
+    system_prompt: null
+
+  calculator:
+    model: claude-sonnet-4-6
+    max_tokens: 2048
+    tools: [calculator]
+    system_prompt: null
+
+pipeline:
+  max_worker_iterations: 5
+  max_orchestrator_iterations: 10
