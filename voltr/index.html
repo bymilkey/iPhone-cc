@@ -3,11 +3,37 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Voltr — Energia. Elektryka. Przyszłość.</title>
-  <meta name="description" content="Voltr — fotowoltaika, magazyny energii, smart home i elektryka w jednym miejscu. Białystok i 4 województwa. Odpowiedź w 3 godziny." />
+  <title>Voltr — Fotowoltaika i Elektryka | Białystok, Podlaskie</title>
+  <meta name="description" content="Białystok: fotowoltaika, magazyny energii, smart home i elektryka w jednym miejscu. Odpowiedź w 3 godziny. Działamy w 4 województwach." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://voltr.pl/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://voltr.pl/" />
+  <meta property="og:title" content="Voltr — Fotowoltaika i Elektryka | Białystok" />
+  <meta property="og:description" content="Fotowoltaika, magazyny energii, smart home i elektryka w jednym miejscu. Białystok i 4 województwa. Odpowiedź w 3h." />
+  <meta property="og:image" content="https://voltr.pl/og-image.jpg" />
+  <meta property="og:locale" content="pl_PL" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Voltr — Fotowoltaika i Elektryka | Białystok" />
+  <meta name="twitter:description" content="Fotowoltaika, magazyny energii, smart home i elektryka. Białystok i 4 województwa." />
+  <meta name="twitter:image" content="https://voltr.pl/og-image.jpg" />
+
+  <meta name="theme-color" content="#0F2A4A" />
+
+  <!-- Favicon (inline SVG) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%230F2A4A'/><path d='M13 4L5 13h7l-1 7 9-10h-7l1-7z' fill='%23F5A623'/></svg>" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><rect width='24' height='24' rx='6' fill='%230F2A4A'/><path d='M13 4L5 13h7l-1 7 9-10h-7l1-7z' fill='%23F5A623'/></svg>" />
+
+  <!-- Google Fonts (non-render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" /></noscript>
+
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -16,6 +42,7 @@
       --primary-light: #1a3d6b;
       --accent:        #F5A623;
       --accent-dark:   #d48f1a;
+      --accent-text:   #92600E; /* darker amber — passes WCAG AA on white */
       --gray:          #4A5568;
       --gray-light:    #718096;
       --bg:            #F7F8FA;
@@ -24,18 +51,40 @@
       --border:        #E2E8F0;
       --shadow:        0 4px 24px rgba(15,42,74,.10);
       --shadow-lg:     0 12px 48px rgba(15,42,74,.16);
+      --shadow-accent: 0 8px 24px rgba(245,166,35,.4);
       --radius:        16px;
       --radius-sm:     10px;
       --transition:    .3s cubic-bezier(.4,0,.2,1);
     }
 
     html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
 
     body {
       font-family: 'Inter', sans-serif;
       background: var(--white);
       color: var(--primary);
       overflow-x: hidden;
+    }
+
+    /* ─── ACCESSIBILITY ─── */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
     }
 
     /* ─── UTILITY ─── */
@@ -47,8 +96,8 @@
       font-weight: 700;
       letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(245,166,35,.1);
+      color: var(--accent-text);
+      background: rgba(245,166,35,.12);
       padding: 6px 14px;
       border-radius: 100px;
       margin-bottom: 16px;
@@ -84,13 +133,13 @@
       background: var(--accent);
       color: var(--primary);
     }
-    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,166,35,.4); }
+    .btn-primary:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: var(--shadow-accent); }
     .btn-outline {
       background: transparent;
       color: var(--white);
-      border: 2px solid rgba(255,255,255,.4);
+      border: 2px solid rgba(255,255,255,.65);
     }
-    .btn-outline:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.7); }
+    .btn-outline:hover { background: rgba(255,255,255,.1); border-color: var(--white); }
 
     /* fade-up on scroll */
     .reveal { opacity: 0; transform: translateY(32px); transition: opacity .6s ease, transform .6s ease; }
@@ -155,9 +204,11 @@
       transition: var(--transition);
     }
     .nav-links a:hover { color: var(--accent); }
+    .nav-links a.active { color: var(--accent); }
     #navbar.scrolled .nav-links a { color: var(--gray); }
-    #navbar.scrolled .nav-links a:hover { color: var(--accent); }
-    .nav-cta { font-size: .875rem !important; padding: 10px 22px !important; }
+    #navbar.scrolled .nav-links a:hover,
+    #navbar.scrolled .nav-links a.active { color: var(--accent); }
+    .nav-cta { font-size: .875rem; padding: 10px 22px; }
     .hamburger {
       display: none;
       flex-direction: column;
@@ -200,7 +251,6 @@
         linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
       background-size: 60px 60px;
     }
-    /* animated floating orbs */
     .orb {
       position: absolute;
       border-radius: 50%;
@@ -235,7 +285,7 @@
       border-radius: 100px;
       margin-bottom: 24px;
     }
-    .hero-badge span { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+    .hero-badge-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
     @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
     .hero-title {
       font-size: clamp(2.5rem, 6vw, 4rem);
@@ -248,22 +298,15 @@
     .hero-title em {
       font-style: normal;
       color: var(--accent);
-      position: relative;
     }
     .hero-sub {
       font-size: 1.15rem;
-      color: rgba(255,255,255,.7);
+      color: rgba(255,255,255,.85);
       line-height: 1.75;
       margin-bottom: 40px;
-      max-width: 560px;
     }
     .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 64px; }
-    .hero-stats {
-      display: flex;
-      gap: 40px;
-      flex-wrap: wrap;
-    }
-    .hero-stat {}
+    .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
     .hero-stat-num {
       font-size: 1.75rem;
       font-weight: 800;
@@ -271,7 +314,7 @@
       line-height: 1;
     }
     .hero-stat-num span { color: var(--accent); }
-    .hero-stat-label { font-size: .8rem; color: rgba(255,255,255,.5); margin-top: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
+    .hero-stat-label { font-size: .8rem; color: rgba(255,255,255,.75); margin-top: 4px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }
     .scroll-indicator {
       position: absolute;
       bottom: 40px;
@@ -348,8 +391,8 @@
       margin-top: 20px;
       font-size: .75rem;
       font-weight: 600;
-      color: var(--accent);
-      background: rgba(245,166,35,.1);
+      color: var(--accent-text);
+      background: rgba(245,166,35,.12);
       padding: 4px 12px;
       border-radius: 100px;
     }
@@ -361,9 +404,7 @@
       gap: 80px;
       align-items: center;
     }
-    .about-visual {
-      position: relative;
-    }
+    .about-visual { position: relative; }
     .about-card-main {
       background: var(--primary);
       border-radius: var(--radius);
@@ -371,7 +412,8 @@
       color: var(--white);
     }
     .about-card-main h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 12px; }
-    .about-card-main p { color: rgba(255,255,255,.7); line-height: 1.7; font-size: .95rem; }
+    .about-card-main p { color: rgba(255,255,255,.8); line-height: 1.7; font-size: .95rem; }
+    .about-card-main p + p { margin-top: 16px; }
     .about-badge-float {
       position: absolute;
       bottom: -20px; right: -20px;
@@ -462,11 +504,7 @@
     .real-body { padding: 24px; }
     .real-body h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
     .real-body p { font-size: .875rem; color: var(--gray); line-height: 1.6; }
-    .real-meta {
-      display: flex;
-      gap: 16px;
-      margin-top: 16px;
-    }
+    .real-meta { display: flex; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
     .real-meta-item {
       display: flex;
       align-items: center;
@@ -478,7 +516,6 @@
     .real-meta-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
 
     /* ─── OPINIE ─── */
-    #opinie {}
     .opinie-header { text-align: center; max-width: 600px; margin: 0 auto 56px; }
     .opinie-header .section-sub { margin: 0 auto; }
     .opinie-grid {
@@ -537,13 +574,9 @@
       align-items: start;
     }
     .kontakt-info h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin-bottom: 16px; }
-    .kontakt-info p { color: var(--gray); line-height: 1.75; margin-bottom: 40px; }
+    .kontakt-info > p { color: var(--gray); line-height: 1.75; margin-bottom: 40px; }
     .kontakt-items { display: flex; flex-direction: column; gap: 20px; }
-    .kontakt-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 16px;
-    }
+    .kontakt-item { display: flex; align-items: flex-start; gap: 16px; }
     .kontakt-item-icon {
       width: 44px; height: 44px;
       background: rgba(245,166,35,.1);
@@ -555,7 +588,9 @@
       flex-shrink: 0;
     }
     .kontakt-item-text strong { display: block; font-size: .9rem; font-weight: 700; color: var(--primary); }
-    .kontakt-item-text span { font-size: .875rem; color: var(--gray); }
+    .kontakt-item-text a,
+    .kontakt-item-text span { font-size: .875rem; color: var(--gray); text-decoration: none; }
+    .kontakt-item-text a:hover { color: var(--accent); text-decoration: underline; }
     .wa-btn {
       margin-top: 32px;
       display: inline-flex;
@@ -583,7 +618,17 @@
     .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
     .form-group label { font-size: .82rem; font-weight: 600; color: var(--primary); }
     .form-group input,
-    .form-group select,
+    .form-group select {
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: .9rem;
+      font-family: inherit;
+      color: var(--primary);
+      background: var(--bg);
+      transition: var(--transition);
+      outline: none;
+    }
     .form-group textarea {
       padding: 12px 16px;
       border: 1.5px solid var(--border);
@@ -594,7 +639,7 @@
       background: var(--bg);
       transition: var(--transition);
       outline: none;
-      resize: none;
+      resize: vertical;
     }
     .form-group input:focus,
     .form-group select:focus,
@@ -603,6 +648,14 @@
       background: var(--white);
       box-shadow: 0 0 0 3px rgba(245,166,35,.15);
     }
+    .form-group input.error,
+    .form-group select.error { border-color: #e53e3e; }
+    .form-error-msg { font-size: .78rem; color: #e53e3e; display: none; }
+    .form-group.has-error .form-error-msg { display: block; }
+    .checkbox-group { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+    .checkbox-group input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+    .checkbox-group label { font-size: .82rem; color: var(--gray); line-height: 1.5; cursor: pointer; }
+    .checkbox-group label a { color: var(--accent-text); }
     .form-submit {
       width: 100%;
       padding: 15px;
@@ -617,8 +670,18 @@
       margin-top: 8px;
       font-family: inherit;
     }
-    .form-submit:hover { background: var(--accent-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(245,166,35,.4); }
+    .form-submit:hover:not(:disabled) { background: var(--accent-dark); transform: translateY(-2px); box-shadow: var(--shadow-accent); }
+    .form-submit:disabled { opacity: .7; cursor: not-allowed; }
     .form-note { font-size: .78rem; color: var(--gray-light); text-align: center; margin-top: 12px; }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 32px;
+    }
+    .form-success.visible { display: block; }
+    .form-success-icon { font-size: 3rem; margin-bottom: 16px; }
+    .form-success h4 { font-size: 1.2rem; font-weight: 700; margin-bottom: 8px; }
+    .form-success p { font-size: .9rem; color: var(--gray); }
 
     /* ─── FOOTER ─── */
     footer {
@@ -650,13 +713,12 @@
       gap: 12px;
       font-size: .8rem;
     }
-    .footer-bottom-right { display: flex; gap: 24px; }
 
     /* ─── WHATSAPP FLOAT ─── */
     .wa-float {
       position: fixed;
       bottom: 32px; right: 32px;
-      z-index: 999;
+      z-index: 500;
       width: 56px; height: 56px;
       background: #25D366;
       border-radius: 50%;
@@ -683,6 +745,7 @@
       opacity: 0;
       pointer-events: none;
       transition: var(--transition);
+      max-width: calc(100vw - 120px);
     }
     .wa-float:hover .wa-tooltip { opacity: 1; }
     @keyframes wa-pop { from{opacity:0;transform:scale(.5)} to{opacity:1;transform:scale(1)} }
@@ -691,32 +754,42 @@
     @media (max-width: 900px) {
       .nav-links { display: none; }
       .hamburger { display: flex; }
-      #o-nas .container { grid-template-columns: 1fr; gap: 48px; }
+      #o-nas .container { grid-template-columns: 1fr; gap: 64px; }
+      .about-visual { order: 2; }
+      #o-nas .container > div:last-child { order: 1; }
+      .about-badge-float { bottom: 16px; right: 16px; }
       .realizacje-grid { grid-template-columns: 1fr; }
       .real-card:first-child { grid-column: auto; }
       .opinie-grid { grid-template-columns: 1fr; }
       .kontakt-grid { grid-template-columns: 1fr; gap: 40px; }
-      .about-badge-float { right: 0; }
     }
     @media (max-width: 640px) {
       .section { padding: 72px 0; }
       .form-row { grid-template-columns: 1fr; }
       .hero-stats { gap: 24px; }
+      .hero-cta { flex-direction: column; }
+      .hero-cta .btn { width: 100%; justify-content: center; }
       .stats-grid { grid-template-columns: 1fr; }
       .kontakt-form { padding: 28px 24px; }
+      .wa-float { bottom: 16px; right: 16px; width: 48px; height: 48px; }
+      .wa-float svg { width: 24px; height: 24px; }
+      .wa-tooltip { display: none; }
+    }
+    @media (max-width: 560px) {
+      .services-grid { grid-template-columns: 1fr; }
     }
 
-    /* mobile nav */
+    /* ─── MOBILE NAV ─── */
     .mobile-nav {
       display: none;
       position: fixed;
       inset: 0;
-      z-index: 999;
+      z-index: 1010;
       background: var(--primary);
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 32px;
+      gap: 24px;
     }
     .mobile-nav.open { display: flex; }
     .mobile-nav a {
@@ -727,6 +800,11 @@
       transition: var(--transition);
     }
     .mobile-nav a:hover { color: var(--accent); }
+    .mobile-nav-cta {
+      margin-top: 8px;
+      font-size: 1rem !important;
+      padding: 14px 32px !important;
+    }
     .mobile-nav-close {
       position: absolute;
       top: 24px; right: 24px;
@@ -735,31 +813,32 @@
       color: var(--white);
       font-size: 2rem;
       cursor: pointer;
+      line-height: 1;
     }
   </style>
 </head>
 <body>
 
 <!-- NAVBAR -->
-<nav id="navbar">
+<nav id="navbar" aria-label="Nawigacja główna">
   <div class="container">
     <div class="nav-inner">
-      <a href="#" class="logo">
-        <div class="logo-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+      <a href="#" class="logo" aria-label="Voltr — strona główna">
+        <div class="logo-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#0F2A4A" stroke="#0F2A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </div>
         <span class="logo-text">Voltr</span>
       </a>
-      <ul class="nav-links">
+      <ul class="nav-links" role="list">
         <li><a href="#uslugi">Usługi</a></li>
         <li><a href="#o-nas">O nas</a></li>
         <li><a href="#realizacje">Realizacje</a></li>
         <li><a href="#opinie">Opinie</a></li>
-        <li><a href="#kontakt"><span class="btn btn-primary nav-cta">Bezpłatna wycena</span></a></li>
+        <li><a href="#kontakt" class="btn btn-primary nav-cta">Bezpłatna wycena</a></li>
       </ul>
-      <button class="hamburger" id="hamburger" aria-label="Menu">
+      <button class="hamburger" id="hamburger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mobileNav">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -767,29 +846,32 @@
 </nav>
 
 <!-- MOBILE NAV -->
-<div class="mobile-nav" id="mobileNav">
-  <button class="mobile-nav-close" id="mobileNavClose">✕</button>
+<div class="mobile-nav" id="mobileNav" role="dialog" aria-modal="true" aria-label="Menu nawigacyjne">
+  <button class="mobile-nav-close" id="mobileNavClose" aria-label="Zamknij menu">✕</button>
   <a href="#uslugi" class="mobile-link">Usługi</a>
   <a href="#o-nas" class="mobile-link">O nas</a>
   <a href="#realizacje" class="mobile-link">Realizacje</a>
   <a href="#opinie" class="mobile-link">Opinie</a>
   <a href="#kontakt" class="mobile-link">Kontakt</a>
+  <a href="#kontakt" class="btn btn-primary mobile-link mobile-nav-cta">Bezpłatna wycena</a>
 </div>
 
+<main id="main-content">
+
 <!-- HERO -->
-<section id="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-grid"></div>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
+<section id="hero" aria-labelledby="hero-heading">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+  <div class="orb orb-3" aria-hidden="true"></div>
   <div class="container">
     <div class="hero-content">
-      <div class="hero-badge">
-        <span></span>
+      <div class="hero-badge" aria-hidden="true">
+        <span class="hero-badge-dot"></span>
         Białystok · Podlaskie i okolice
       </div>
-      <h1 class="hero-title">
+      <h1 class="hero-title" id="hero-heading">
         Energia, elektryka<br>i <em>smart home</em><br>pod jednym dachem
       </h1>
       <p class="hero-sub">
@@ -798,12 +880,12 @@
       </p>
       <div class="hero-cta">
         <a href="#kontakt" class="btn btn-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 15.92z"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 15.92z"/></svg>
           Bezpłatna wycena
         </a>
         <a href="#realizacje" class="btn btn-outline">Zobacz realizacje</a>
       </div>
-      <div class="hero-stats">
+      <div class="hero-stats" aria-label="Statystyki firmy">
         <div class="hero-stat">
           <div class="hero-stat-num">350<span>+</span></div>
           <div class="hero-stat-label">Instalacji</div>
@@ -813,7 +895,7 @@
           <div class="hero-stat-label">Województwa</div>
         </div>
         <div class="hero-stat">
-          <div class="hero-stat-num">&lt;3h</div>
+          <div class="hero-stat-num">≤&nbsp;3h</div>
           <div class="hero-stat-label">Odpowiedź</div>
         </div>
         <div class="hero-stat">
@@ -823,41 +905,41 @@
       </div>
     </div>
   </div>
-  <div class="scroll-indicator">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  <div class="scroll-indicator" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
     Przewiń
   </div>
 </section>
 
 <!-- USŁUGI -->
-<section id="uslugi" class="section">
+<section id="uslugi" class="section" aria-labelledby="uslugi-heading">
   <div class="container">
     <div class="services-header reveal">
       <div class="section-label">Nasze usługi</div>
-      <h2 class="section-title">Wszystko czego potrzebujesz<br>w jednym miejscu</h2>
+      <h2 class="section-title" id="uslugi-heading">Wszystko czego potrzebujesz<br>w jednym miejscu</h2>
       <p class="section-sub">Nie musisz koordynować kilku firm. Voltr zajmuje się całością — od projektu po odbiór.</p>
     </div>
     <div class="services-grid">
       <div class="service-card reveal reveal-delay-1">
-        <div class="service-icon">☀️</div>
+        <div class="service-icon" aria-hidden="true">☀️</div>
         <h3>Fotowoltaika</h3>
         <p>Dobieramy moc instalacji do Twojego zużycia i dachu. Montaż jednoetapowy, dokumentacja i podłączenie do sieci w pakiecie.</p>
         <span class="service-tag">Dom · Firma · Rolnictwo</span>
       </div>
       <div class="service-card reveal reveal-delay-2">
-        <div class="service-icon">🔋</div>
+        <div class="service-icon" aria-hidden="true">🔋</div>
         <h3>Magazyny energii</h3>
         <p>Systemy hybrydowe z magazynami pozwalają gromadzić nadwyżkę energii i korzystać z niej nocą lub podczas awarii sieci.</p>
         <span class="service-tag">Niezależność energetyczna</span>
       </div>
       <div class="service-card reveal reveal-delay-3">
-        <div class="service-icon">🏠</div>
+        <div class="service-icon" aria-hidden="true">🏠</div>
         <h3>Smart Home</h3>
         <p>Inteligentna instalacja elektryczna z automatyzacją oświetlenia, ogrzewania i rolet. Sterowanie z telefonu.</p>
         <span class="service-tag">KNX · Home Assistant</span>
       </div>
       <div class="service-card reveal reveal-delay-4">
-        <div class="service-icon">⚡</div>
+        <div class="service-icon" aria-hidden="true">⚡</div>
         <h3>Elektryka</h3>
         <p>Instalacje elektryczne w nowych obiektach i modernizacje. Rozdzielnice, wymiana okablowania, odbiory UDT.</p>
         <span class="service-tag">Nowe i modernizacje</span>
@@ -867,7 +949,7 @@
 </section>
 
 <!-- O NAS / STATYSTYKI -->
-<section id="o-nas" class="section">
+<section id="o-nas" class="section" aria-labelledby="o-nas-heading">
   <div class="container">
     <div class="about-visual reveal">
       <div class="about-card-main">
@@ -877,12 +959,12 @@
           znają się na fotowoltaice i elektryce jednocześnie — żadnego przerzucania
           odpowiedzialności, żadnych opóźnień między ekipami.
         </p>
-        <p style="margin-top:16px">
+        <p>
           Działamy na terenie Podlaskiego i 3 sąsiednich województw.
           Każdy klient ma przypisanego instalatora i odpowiedź na WhatsApp w ciągu 3 godzin.
         </p>
       </div>
-      <div class="about-badge-float">
+      <div class="about-badge-float" aria-hidden="true">
         <div>
           <div class="big-num">7+</div>
           <div class="label">lat na rynku</div>
@@ -891,23 +973,23 @@
     </div>
     <div>
       <div class="section-label reveal">O nas</div>
-      <h2 class="section-title reveal">Liczby mówią<br>same za siebie</h2>
+      <h2 class="section-title reveal" id="o-nas-heading">Liczby mówią<br>same za siebie</h2>
       <p class="section-sub reveal">Realne realizacje z parametrami — nie obietnice. Sprawdź co zrobiliśmy dla klientów w regionie.</p>
       <div class="stats-grid">
         <div class="stat-box reveal reveal-delay-1">
-          <div class="stat-num"><span class="count" data-target="350">0</span><span class="unit">+</span></div>
+          <div class="stat-num"><span class="count" data-target="350">350</span><span class="unit">+</span></div>
           <div class="stat-desc">Instalacji fotowoltaicznych</div>
         </div>
         <div class="stat-box reveal reveal-delay-2">
-          <div class="stat-num"><span class="count" data-target="98">0</span><span class="unit">%</span></div>
+          <div class="stat-num"><span class="count" data-target="98">98</span><span class="unit">%</span></div>
           <div class="stat-desc">Zadowolonych klientów</div>
         </div>
         <div class="stat-box reveal reveal-delay-3">
-          <div class="stat-num"><span class="count" data-target="4">0</span><span class="unit"></span></div>
+          <div class="stat-num"><span class="count" data-target="4">4</span><span class="unit"></span></div>
           <div class="stat-desc">Województwa w zasięgu</div>
         </div>
         <div class="stat-box reveal reveal-delay-4">
-          <div class="stat-num"><span class="count" data-target="7">0</span><span class="unit">+</span></div>
+          <div class="stat-num"><span class="count" data-target="7">7</span><span class="unit">+</span></div>
           <div class="stat-desc">Lat doświadczenia</div>
         </div>
       </div>
@@ -916,72 +998,72 @@
 </section>
 
 <!-- REALIZACJE -->
-<section id="realizacje" class="section">
+<section id="realizacje" class="section" aria-labelledby="realizacje-heading">
   <div class="container">
     <div class="realizacje-header">
       <div class="section-label reveal">Realizacje</div>
-      <h2 class="section-title reveal">Co już zrobiliśmy</h2>
+      <h2 class="section-title reveal" id="realizacje-heading">Wybrane realizacje</h2>
       <p class="section-sub reveal">Każda instalacja to konkretne dane — moc, oszczędności i lokalizacja.</p>
     </div>
     <div class="realizacje-grid">
       <div class="real-card reveal">
-        <div class="real-img real-img-1">
-          <div class="real-img-bg"></div>
+        <div class="real-img real-img-1" role="img" aria-label="Dom jednorodzinny z instalacją fotowoltaiczną">
+          <div class="real-img-bg" aria-hidden="true"></div>
           <div class="real-badge">Wyróżniona realizacja</div>
-          <div class="real-img-emoji">☀️</div>
+          <div class="real-img-emoji" aria-hidden="true">☀️</div>
         </div>
         <div class="real-body">
           <h3>Dom jednorodzinny — 12 kWp + magazyn 10 kWh</h3>
           <p>Instalacja hybrydowa z magazynem energii. Pokrycie 95% rocznego zużycia prądu. Białystok, 2024.</p>
           <div class="real-meta">
-            <div class="real-meta-item"><div class="dot"></div>12 kWp PV</div>
-            <div class="real-meta-item"><div class="dot"></div>10 kWh storage</div>
-            <div class="real-meta-item"><div class="dot"></div>Białystok</div>
+            <div class="real-meta-item"><div class="dot" aria-hidden="true"></div>12 kWp PV</div>
+            <div class="real-meta-item"><div class="dot" aria-hidden="true"></div>10 kWh storage</div>
+            <div class="real-meta-item"><div class="dot" aria-hidden="true"></div>Białystok</div>
           </div>
         </div>
       </div>
       <div class="real-card reveal reveal-delay-1">
-        <div class="real-img real-img-2">
-          <div class="real-img-bg"></div>
+        <div class="real-img real-img-2" role="img" aria-label="Hala produkcyjna z instalacją fotowoltaiczną">
+          <div class="real-img-bg" aria-hidden="true"></div>
           <div class="real-badge">Komercja</div>
-          <div class="real-img-emoji">🏭</div>
+          <div class="real-img-emoji" aria-hidden="true">🏭</div>
         </div>
         <div class="real-body">
           <h3>Hala produkcyjna — 50 kWp</h3>
           <p>Instalacja przemysłowa na dachu płaskim. Oszczędność ~40 000 zł/rok. Łomża, 2024.</p>
           <div class="real-meta">
-            <div class="real-meta-item"><div class="dot"></div>50 kWp</div>
-            <div class="real-meta-item"><div class="dot"></div>Łomża</div>
+            <div class="real-meta-item"><div class="dot" aria-hidden="true"></div>50 kWp</div>
+            <div class="real-meta-item"><div class="dot" aria-hidden="true"></div>Łomża</div>
           </div>
         </div>
       </div>
       <div class="real-card reveal reveal-delay-2">
-        <div class="real-img real-img-3">
-          <div class="real-img-bg"></div>
+        <div class="real-img real-img-3" role="img" aria-label="Nowy dom z instalacją smart home i fotowoltaiką">
+          <div class="real-img-bg" aria-hidden="true"></div>
           <div class="real-badge">Smart Home</div>
-          <div class="real-img-emoji">🏠</div>
+          <div class="real-img-emoji" aria-hidden="true">🏠</div>
         </div>
         <div class="real-body">
           <h3>Smart Home + PV — nowa budowa</h3>
           <p>Kompletna instalacja elektryczna z automatyką KNX i fotowoltaiką 9 kWp. Suwałki, 2023.</p>
           <div class="real-meta">
-            <div class="real-meta-item"><div class="dot"></div>KNX</div>
-            <div class="real-meta-item"><div class="dot"></div>9 kWp PV</div>
+            <div class="real-meta-item"><div class="dot" aria-hidden="true"></div>KNX</div>
+            <div class="real-meta-item"><div class="dot" aria-hidden="true"></div>9 kWp PV</div>
           </div>
         </div>
       </div>
       <div class="real-card reveal reveal-delay-3">
-        <div class="real-img real-img-4">
-          <div class="real-img-bg"></div>
+        <div class="real-img real-img-4" role="img" aria-label="Gospodarstwo rolne z instalacją fotowoltaiczną">
+          <div class="real-img-bg" aria-hidden="true"></div>
           <div class="real-badge">Rolnictwo</div>
-          <div class="real-img-emoji">🌾</div>
+          <div class="real-img-emoji" aria-hidden="true">🌾</div>
         </div>
         <div class="real-body">
           <h3>Gospodarstwo rolne — 30 kWp</h3>
           <p>Zasilanie obory i budynków gospodarczych. Powiat białostocki, 2023.</p>
           <div class="real-meta">
-            <div class="real-meta-item"><div class="dot"></div>30 kWp</div>
-            <div class="real-meta-item"><div class="dot"></div>Podlaskie</div>
+            <div class="real-meta-item"><div class="dot" aria-hidden="true"></div>30 kWp</div>
+            <div class="real-meta-item"><div class="dot" aria-hidden="true"></div>Podlaskie</div>
           </div>
         </div>
       </div>
@@ -990,20 +1072,20 @@
 </section>
 
 <!-- OPINIE -->
-<section id="opinie" class="section">
+<section id="opinie" class="section" aria-labelledby="opinie-heading">
   <div class="container">
     <div class="opinie-header">
       <div class="section-label reveal">Opinie klientów</div>
-      <h2 class="section-title reveal">Co mówią o nas</h2>
-      <p class="section-sub reveal">Opinie zebranych klientów z terenu Podlaskiego i okolic.</p>
+      <h2 class="section-title reveal" id="opinie-heading">Co mówią o nas</h2>
+      <p class="section-sub reveal">Opinie klientów z terenu Podlaskiego i okolic.</p>
     </div>
     <div class="opinie-grid">
       <div class="opinia-card reveal">
-        <div class="quote-mark">"</div>
-        <div class="stars">★★★★★</div>
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <div class="stars" role="img" aria-label="Ocena: 5 na 5 gwiazdek">★★★★★</div>
         <p class="opinia-text">„Ekipa Voltr zrobiła u mnie fotowoltaikę i elektrykę jednocześnie. Zaoszczędziłem czas i pieniądze — żadnego biegania za dwoma firmami. Instalacja działa rok, rachunki spadły o 80%."</p>
         <div class="opinia-author">
-          <div class="opinia-avatar" style="background:var(--primary)">MK</div>
+          <div class="opinia-avatar" style="background:var(--primary)" aria-hidden="true">MK</div>
           <div>
             <div class="opinia-name">Marek Kowalski</div>
             <div class="opinia-loc">Dom jednorodzinny · Białystok</div>
@@ -1011,11 +1093,11 @@
         </div>
       </div>
       <div class="opinia-card reveal reveal-delay-1">
-        <div class="quote-mark">"</div>
-        <div class="stars">★★★★★</div>
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <div class="stars" role="img" aria-label="Ocena: 5 na 5 gwiazdek">★★★★★</div>
         <p class="opinia-text">„Instalacja 50 kWp na hali — wszystko zrealizowane zgodnie z harmonogramem. Fachowe podejście, dokumentacja w porządku. Polecam firmom szukającym rzetelnego wykonawcy."</p>
         <div class="opinia-author">
-          <div class="opinia-avatar" style="background:var(--accent)">AN</div>
+          <div class="opinia-avatar" style="background:var(--accent)" aria-hidden="true">AN</div>
           <div>
             <div class="opinia-name">Anna Nowak</div>
             <div class="opinia-loc">Hala produkcyjna · Łomża</div>
@@ -1023,11 +1105,11 @@
         </div>
       </div>
       <div class="opinia-card reveal reveal-delay-2">
-        <div class="quote-mark">"</div>
-        <div class="stars">★★★★★</div>
+        <div class="quote-mark" aria-hidden="true">"</div>
+        <div class="stars" role="img" aria-label="Ocena: 5 na 5 gwiazdek">★★★★★</div>
         <p class="opinia-text">„Smart home + PV to był duży projekt. Voltr poradził sobie znakomicie — konkretny instalator, brak problemów po odbiorze. Na WhatsAppie zawsze odpowiadają szybko."</p>
         <div class="opinia-author">
-          <div class="opinia-avatar" style="background:var(--green)">PW</div>
+          <div class="opinia-avatar" style="background:var(--green)" aria-hidden="true">PW</div>
           <div>
             <div class="opinia-name">Piotr Wiśniewski</div>
             <div class="opinia-loc">Nowa budowa · Suwałki</div>
@@ -1039,88 +1121,112 @@
 </section>
 
 <!-- KONTAKT -->
-<section id="kontakt" class="section">
+<section id="kontakt" class="section" aria-labelledby="kontakt-heading">
   <div class="container">
     <div class="kontakt-grid">
       <div class="kontakt-info">
         <div class="section-label reveal">Kontakt</div>
-        <h2 class="reveal">Porozmawiajmy<br>o Twojej instalacji</h2>
+        <h2 class="reveal" id="kontakt-heading">Porozmawiajmy<br>o Twojej instalacji</h2>
         <p class="reveal">Wyceń bez zobowiązań. Odpowiadamy w ciągu 3 godzin — przez formularz, telefon lub WhatsApp.</p>
         <div class="kontakt-items">
           <div class="kontakt-item reveal">
-            <div class="kontakt-item-icon">📍</div>
+            <div class="kontakt-item-icon" aria-hidden="true">📍</div>
             <div class="kontakt-item-text">
               <strong>Siedziba</strong>
               <span>Białystok, woj. Podlaskie</span>
             </div>
           </div>
           <div class="kontakt-item reveal reveal-delay-1">
-            <div class="kontakt-item-icon">📞</div>
+            <div class="kontakt-item-icon" aria-hidden="true">📞</div>
             <div class="kontakt-item-text">
               <strong>Telefon</strong>
-              <span>+48 XXX XXX XXX</span>
+              <!-- TODO: replace XXXXXXXXXXX with real phone number -->
+              <a href="tel:+48XXXXXXXXXXX">+48 XXX XXX XXX</a>
             </div>
           </div>
           <div class="kontakt-item reveal reveal-delay-2">
-            <div class="kontakt-item-icon">📧</div>
+            <div class="kontakt-item-icon" aria-hidden="true">📧</div>
             <div class="kontakt-item-text">
               <strong>E-mail</strong>
-              <span>kontakt@voltr.pl</span>
+              <a href="mailto:kontakt@voltr.pl">kontakt@voltr.pl</a>
             </div>
           </div>
           <div class="kontakt-item reveal reveal-delay-3">
-            <div class="kontakt-item-icon">🕐</div>
+            <div class="kontakt-item-icon" aria-hidden="true">🕐</div>
             <div class="kontakt-item-text">
               <strong>Godziny pracy</strong>
               <span>Pon–Pt 8:00–17:00</span>
             </div>
           </div>
         </div>
-        <a href="https://wa.me/48XXXXXXXXX" class="wa-btn reveal" target="_blank" rel="noopener">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <!-- TODO: replace XXXXXXXXXXX with real WhatsApp number -->
+        <a href="https://wa.me/48XXXXXXXXXXX" class="wa-btn reveal" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
           Napisz na WhatsApp
+          <span class="sr-only">(otwiera w nowej karcie)</span>
         </a>
       </div>
       <div class="kontakt-form reveal">
         <h3>Bezpłatna wycena</h3>
-        <form id="contactForm">
+        <!-- FormSubmit.co sends form data to email — first submission triggers email verification -->
+        <form id="contactForm" action="https://formsubmit.co/ajax/kontakt@voltr.pl" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="Nowe zapytanie z voltr.pl" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="box" />
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
           <div class="form-row">
-            <div class="form-group">
-              <label>Imię i nazwisko</label>
-              <input type="text" placeholder="Jan Kowalski" required />
+            <div class="form-group" id="group-name">
+              <label for="field-name">Imię i nazwisko</label>
+              <input type="text" id="field-name" name="imie_nazwisko" placeholder="Jan Kowalski" required minlength="2" autocomplete="name" />
+              <span class="form-error-msg">Wpisz imię i nazwisko (min. 2 znaki)</span>
             </div>
-            <div class="form-group">
-              <label>Telefon</label>
-              <input type="tel" placeholder="+48 XXX XXX XXX" required />
+            <div class="form-group" id="group-phone">
+              <label for="field-phone">Telefon</label>
+              <input type="tel" id="field-phone" name="telefon" placeholder="+48 XXX XXX XXX" required pattern="[\+]?[0-9\s\-]{9,15}" autocomplete="tel" />
+              <span class="form-error-msg">Wpisz poprawny numer telefonu</span>
             </div>
           </div>
-          <div class="form-group">
-            <label>E-mail</label>
-            <input type="email" placeholder="jan@example.com" required />
+          <div class="form-group" id="group-email">
+            <label for="field-email">E-mail</label>
+            <input type="email" id="field-email" name="email" placeholder="jan@example.com" required autocomplete="email" />
+            <span class="form-error-msg">Wpisz poprawny adres e-mail</span>
           </div>
-          <div class="form-group">
-            <label>Czym jesteś zainteresowany?</label>
-            <select>
-              <option value="">Wybierz usługę...</option>
-              <option>Fotowoltaika dla domu</option>
-              <option>Fotowoltaika dla firmy</option>
-              <option>Magazyn energii</option>
-              <option>Smart Home</option>
-              <option>Elektryka</option>
-              <option>Pakiet OZE + elektryka</option>
+          <div class="form-group" id="group-service">
+            <label for="field-service">Czym jesteś zainteresowany?</label>
+            <select id="field-service" name="usluga" required>
+              <option value="" disabled selected>Wybierz usługę...</option>
+              <option value="fotowoltaika-dom">Fotowoltaika dla domu</option>
+              <option value="fotowoltaika-firma">Fotowoltaika dla firmy</option>
+              <option value="magazyn-energii">Magazyn energii</option>
+              <option value="smart-home">Smart Home</option>
+              <option value="elektryka">Elektryka</option>
+              <option value="pakiet-oze">Pakiet OZE + elektryka</option>
             </select>
+            <span class="form-error-msg">Wybierz interesującą Cię usługę</span>
           </div>
           <div class="form-group">
-            <label>Wiadomość (opcjonalnie)</label>
-            <textarea rows="3" placeholder="Opisz krótko swoją sytuację lub pytanie..."></textarea>
+            <label for="field-message">Wiadomość (opcjonalnie)</label>
+            <textarea id="field-message" name="wiadomosc" rows="3" placeholder="Opisz krótko swoją sytuację lub pytanie..." autocomplete="off"></textarea>
           </div>
-          <button type="submit" class="form-submit">Wyślij zapytanie →</button>
+          <div class="checkbox-group" id="group-rodo">
+            <input type="checkbox" id="field-rodo" name="rodo" required />
+            <label for="field-rodo">Wyrażam zgodę na przetwarzanie moich danych osobowych przez Voltr w celu udzielenia odpowiedzi na zapytanie, zgodnie z <a href="#" onclick="return false;">Polityką Prywatności</a>. *</label>
+          </div>
+          <button type="submit" class="form-submit" id="formSubmitBtn">Wyślij zapytanie →</button>
           <p class="form-note">Odpiszemy w ciągu 3 godzin. Bez zobowiązań.</p>
         </form>
+        <div class="form-success" id="formSuccess" aria-live="polite">
+          <div class="form-success-icon" aria-hidden="true">✅</div>
+          <h4>Zapytanie wysłane!</h4>
+          <p>Odezwiemy się w ciągu 3 godzin roboczych. Możesz też napisać bezpośrednio na WhatsApp.</p>
+        </div>
       </div>
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- FOOTER -->
 <footer>
@@ -1128,8 +1234,8 @@
     <div class="footer-inner">
       <div>
         <div class="footer-logo">
-          <div class="logo-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <div class="logo-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="#0F2A4A" stroke="#0F2A4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </div>
@@ -1137,61 +1243,148 @@
         </div>
         <p class="footer-tagline">Energia. Elektryka. Przyszłość.</p>
       </div>
-      <div class="footer-links">
+      <nav class="footer-links" aria-label="Linki w stopce">
         <a href="#uslugi">Usługi</a>
         <a href="#o-nas">O nas</a>
         <a href="#realizacje">Realizacje</a>
         <a href="#opinie">Opinie</a>
         <a href="#kontakt">Kontakt</a>
-      </div>
+      </nav>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Voltr. Wszelkie prawa zastrzeżone.</span>
-      <div class="footer-bottom-right">
-        <span>Białystok · Podlaskie</span>
-      </div>
+      <span>© <span id="copyright-year">2026</span> Voltr. Wszelkie prawa zastrzeżone.</span>
+      <span>Białystok · Podlaskie</span>
     </div>
   </div>
 </footer>
 
 <!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/48XXXXXXXXX" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
-  <div class="wa-tooltip">Napisz na WhatsApp →</div>
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+<!-- TODO: replace XXXXXXXXXXX with real WhatsApp number -->
+<a href="https://wa.me/48XXXXXXXXXXX" class="wa-float" target="_blank" rel="noopener noreferrer" aria-label="Napisz do nas na WhatsApp (otwiera w nowej karcie)">
+  <div class="wa-tooltip" aria-hidden="true">Napisz na WhatsApp →</div>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
 </a>
 
-<script>
-  // ── Navbar scroll effect
-  const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 40);
-  });
+<!-- Schema.org LocalBusiness structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ElectricalContractor",
+  "name": "Voltr",
+  "description": "Fotowoltaika, magazyny energii, smart home i elektryka. Białystok i 4 województwa.",
+  "url": "https://voltr.pl",
+  "telephone": "+48XXXXXXXXXXX",
+  "email": "kontakt@voltr.pl",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Białystok",
+    "addressRegion": "Podlaskie",
+    "addressCountry": "PL"
+  },
+  "areaServed": ["Podlaskie", "Mazowieckie", "Warmińsko-mazurskie", "Lubelskie"],
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "08:00",
+    "closes": "17:00"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": "3"
+  },
+  "sameAs": []
+}
+</script>
 
-  // ── Mobile nav
+<script>
+  // ── Dynamic copyright year
+  document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+  // ── Navbar + active link (single throttled scroll handler)
+  const navbar = document.getElementById('navbar');
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  let ticking = false;
+
+  function onScroll() {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 130) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+    });
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      requestAnimationFrame(onScroll);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  // ── Mobile nav with focus trap
   const hamburger = document.getElementById('hamburger');
   const mobileNav = document.getElementById('mobileNav');
   const mobileNavClose = document.getElementById('mobileNavClose');
-  hamburger.addEventListener('click', () => mobileNav.classList.add('open'));
-  mobileNavClose.addEventListener('click', () => mobileNav.classList.remove('open'));
+
+  function openMobileNav() {
+    mobileNav.classList.add('open');
+    hamburger.setAttribute('aria-expanded', 'true');
+    hamburger.setAttribute('aria-label', 'Zamknij menu');
+    document.body.style.overflow = 'hidden';
+    mobileNavClose.focus();
+  }
+
+  function closeMobileNav() {
+    mobileNav.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    hamburger.setAttribute('aria-label', 'Otwórz menu');
+    document.body.style.overflow = '';
+    hamburger.focus();
+  }
+
+  hamburger.addEventListener('click', openMobileNav);
+  mobileNavClose.addEventListener('click', closeMobileNav);
   document.querySelectorAll('.mobile-link').forEach(link => {
-    link.addEventListener('click', () => mobileNav.classList.remove('open'));
+    link.addEventListener('click', closeMobileNav);
+  });
+
+  mobileNav.addEventListener('keydown', e => {
+    if (!mobileNav.classList.contains('open')) return;
+    const focusable = Array.from(mobileNav.querySelectorAll('button, a'));
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.key === 'Escape') { closeMobileNav(); return; }
+    if (e.key === 'Tab') {
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault(); last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault(); first.focus();
+      }
+    }
   });
 
   // ── Scroll reveal
-  const observer = new IntersectionObserver((entries) => {
+  const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
+        revealObserver.unobserve(entry.target);
       }
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
-  // ── Counter animation
+  // ── Counter animation (DOM initialized with real values for SEO; reset + animate on view)
   function animateCounter(el) {
-    const target = parseInt(el.dataset.target);
+    const target = parseInt(el.dataset.target, 10);
     const duration = 1800;
+    el.textContent = '0';
     const start = performance.now();
     const update = (now) => {
       const elapsed = now - start;
@@ -1210,29 +1403,80 @@
         counterObserver.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.5 });
+  }, { threshold: 0.25 });
   document.querySelectorAll('.count').forEach(el => counterObserver.observe(el));
 
-  // ── Form submit
-  document.getElementById('contactForm').addEventListener('submit', function(e) {
-    e.preventDefault();
-    const btn = this.querySelector('.form-submit');
-    btn.textContent = '✓ Wysłano! Odezwiemy się wkrótce.';
-    btn.style.background = 'var(--green)';
-    btn.disabled = true;
-  });
+  // ── Contact form with validation + FormSubmit AJAX
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('formSubmitBtn');
+  const formSuccess = document.getElementById('formSuccess');
 
-  // ── Active nav link on scroll
-  const sections = document.querySelectorAll('section[id]');
-  const navLinks = document.querySelectorAll('.nav-links a');
-  window.addEventListener('scroll', () => {
-    let current = '';
-    sections.forEach(s => {
-      if (window.scrollY >= s.offsetTop - 120) current = s.id;
-    });
-    navLinks.forEach(a => {
-      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--accent)' : '';
-    });
+  function showError(groupId, show) {
+    const group = document.getElementById(groupId);
+    if (!group) return;
+    group.classList.toggle('has-error', show);
+    const input = group.querySelector('input, select, textarea');
+    if (input) input.classList.toggle('error', show);
+  }
+
+  function validateForm() {
+    let valid = true;
+    const name = document.getElementById('field-name');
+    const phone = document.getElementById('field-phone');
+    const email = document.getElementById('field-email');
+    const service = document.getElementById('field-service');
+    const rodo = document.getElementById('field-rodo');
+
+    const nameOk = name.value.trim().length >= 2;
+    showError('group-name', !nameOk);
+    if (!nameOk) valid = false;
+
+    const phoneOk = /[\+]?[0-9\s\-]{9,15}/.test(phone.value.trim());
+    showError('group-phone', !phoneOk);
+    if (!phoneOk) valid = false;
+
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    showError('group-email', !emailOk);
+    if (!emailOk) valid = false;
+
+    const serviceOk = service.value !== '';
+    showError('group-service', !serviceOk);
+    if (!serviceOk) valid = false;
+
+    if (!rodo.checked) {
+      document.getElementById('group-rodo').style.outline = '2px solid #e53e3e';
+      valid = false;
+    } else {
+      document.getElementById('group-rodo').style.outline = '';
+    }
+
+    return valid;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+
+    submitBtn.textContent = 'Wysyłanie...';
+    submitBtn.disabled = true;
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+      if (response.ok) {
+        form.style.display = 'none';
+        formSuccess.classList.add('visible');
+      } else {
+        throw new Error('server');
+      }
+    } catch {
+      submitBtn.textContent = 'Wyślij zapytanie →';
+      submitBtn.disabled = false;
+      alert('Wystąpił błąd. Skontaktuj się z nami telefonicznie lub przez WhatsApp.');
+    }
   });
 </script>
 </body>
