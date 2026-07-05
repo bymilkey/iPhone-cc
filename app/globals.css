@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #050b18;
+  --color-navy-900: #0a1428;
+  --color-navy-850: #0d1a33;
+  --color-navy-800: #122242;
+  --color-navy-700: #1a2f57;
+  --color-navy-600: #24406f;
+  --color-navy-500: #33538a;
+
+  --color-gold-300: #f0d48a;
+  --color-gold-400: #e8c468;
+  --color-gold-500: #d4a843;
+  --color-gold-600: #b98f2f;
+
+  --color-ink-100: #eef2f9;
+  --color-ink-300: #c3cde0;
+  --color-ink-500: #8b99b5;
+  --color-ink-700: #5a6a8a;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  /* sticky header (h-16) nie może zasłaniać elementów przy scrollIntoView/focus */
+  scroll-padding-top: 96px;
+}
+
+body {
+  background: var(--color-navy-950);
+  color: var(--color-ink-100);
+  font-family: var(--font-sans);
+}
+
+/* Tryb "z klientem" — powiększony interfejs */
+.tryb-klient {
+  font-size: 112.5%;
+}
+.tryb-klient .ukryj-w-trybie-klienta {
+  display: none;
+}
+
+::selection {
+  background: var(--color-gold-500);
+  color: var(--color-navy-950);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@keyframes puls-nagrywania {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.nagrywanie-puls {
+  animation: puls-nagrywania 1.2s ease-in-out infinite;
+}
+
+@keyframes wjazd-sekcji {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+.sekcja-wjazd {
+  animation: wjazd-sekcji 0.25s ease-out;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #0a1428;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
