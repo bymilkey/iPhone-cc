@@ -84,11 +84,6 @@ npm run start      # serwer produkcyjny
 npm run typecheck  # kontrola typów
 ```
 
-Test przepływu end-to-end (wymaga uruchomionego `npm run start` i Chromium
-Playwrighta): `SHOTS_DIR=/tmp/shots node scripts/e2e.mjs` — przechodzi cały
-scenariusz: login → dashboard (filtry) → kreator (autozapis + reload, zdjęcie,
-nagrywanie ze zgodą RODO) → zakończenie wywiadu → oferta → widok PDF.
-
 ## PWA / teren
 
 - Manifest + service worker (`public/sw.js`, rejestrowany tylko w produkcji) cache'ują

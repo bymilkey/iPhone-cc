@@ -14,9 +14,6 @@ Cały interfejs i nazewnictwo w kodzie po polsku.
 - `npm run dev` — dev server
 - `npm run build` — production build (includes type checking)
 - `npm run typecheck` — `tsc --noEmit`
-- `node scripts/e2e.mjs` — Playwright smoke test of the full flow (login → kreator →
-  autosave reload → photo → recording → finish → offer → PDF); needs a running
-  `npm run start` server and Playwright Chromium (`CHROMIUM_PATH` to override).
 
 No unit-test framework or linter is configured yet.
 
