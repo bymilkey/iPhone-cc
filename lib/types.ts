@@ -340,3 +340,23 @@ export interface WizytaKalendarz {
   klient_nazwa: string;
   adres: string;
 }
+
+export type KolorNawyku = "gold" | "blue" | "green" | "purple";
+
+export interface Nawyk {
+  id: string;
+  user_id: string;
+  nazwa: string;
+  opis: string;
+  kolor: KolorNawyku;
+  aktywny: boolean;
+  utworzono: string;
+}
+
+export interface WpisNawyku {
+  id: string;
+  nawyk_id: string;
+  user_id: string;
+  data: string;
+  wykonano: boolean;
+}

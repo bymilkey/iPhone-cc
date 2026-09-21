@@ -10,6 +10,8 @@ import type {
   TypPliku,
   Wywiad,
   Zadanie,
+  Nawyk,
+  WpisNawyku,
 } from "../types";
 import type { DataSource } from "./index";
 import { dodajDoKolejki, uruchomSync, type OperacjaSync } from "../offline";
@@ -205,6 +207,56 @@ export class SupabaseDataSource implements DataSource {
     await this.zapisz("zadania", "update", id, patch as Record<string, unknown>);
     const { data } = await this.client.from("zadania").select("*").eq("id", id).single();
     return (data as Zadanie) ?? ({ id, ...patch } as Zadanie);
+  }
+
+  async getNawyki(): Promise<Nawyk[]> {
+    const { data, error } = await this.client.from("nawyki").select("*").eq("aktywny", true).order("utworzono");
+    if (error) throw error;
+    return (data ?? []) as Nawyk[];
+  }
+
+  async createNawyk(data: Omit<Nawyk, "id" | "user_id" | "utworzono">): Promise<Nawyk> {
+    const user = await this.currentUser();
+    if (!user) throw new Error("Brak sesji");
+    const nawyk: Nawyk = { ...data, id: crypto.randomUUID(), user_id: user.id, utworzono: new Date().toISOString() };
+    await this.zapisz("nawyki", "insert", nawyk.id, nawyk as unknown as Record<string, unknown>);
+    return nawyk;
+  }
+
+  async updateNawyk(id: string, patch: Partial<Nawyk>): Promise<Nawyk> {
+    await this.zapisz("nawyki", "update", id, patch as Record<string, unknown>);
+    const { data } = await this.client.from("nawyki").select("*").eq("id", id).single();
+    return (data as Nawyk) ?? ({ id, ...patch } as Nawyk);
+  }
+
+  async deleteNawyk(id: string): Promise<void> {
+    await this.updateNawyk(id, { aktywny: false });
+  }
+
+  async getWpisyNawykow(od: string, doDaty: string): Promise<WpisNawyku[]> {
+    const { data, error } = await this.client.from("wpisy_nawykow").select("*").gte("data", od).lte("data", doDaty);
+    if (error) throw error;
+    return (data ?? []) as WpisNawyku[];
+  }
+
+  async ustawWpisNawyku(nawykId: string, data: string, wykonano: boolean): Promise<WpisNawyku> {
+    const user = await this.currentUser();
+    if (!user) throw new Error("Brak sesji");
+    const { data: istnieje } = await this.client
+      .from("wpisy_nawykow")
+      .select("id")
+      .eq("nawyk_id", nawykId)
+      .eq("data", data)
+      .maybeSingle();
+    const wpis: WpisNawyku = {
+      id: (istnieje?.id as string | undefined) ?? crypto.randomUUID(),
+      nawyk_id: nawykId,
+      user_id: user.id,
+      data,
+      wykonano,
+    };
+    await this.zapisz("wpisy_nawykow", "insert", wpis.id, wpis as unknown as Record<string, unknown>);
+    return wpis;
   }
 
   async getOferty(): Promise<Oferta[]> {

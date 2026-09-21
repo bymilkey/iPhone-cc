@@ -7,6 +7,8 @@ import type {
   TypPliku,
   Wywiad,
   Zadanie,
+  Nawyk,
+  WpisNawyku,
 } from "../types";
 
 // Wspólny interfejs warstwy danych. UI korzysta wyłącznie z niego —
@@ -34,6 +36,14 @@ export interface DataSource {
   getZadania(): Promise<Zadanie[]>;
   createZadanie(z: Omit<Zadanie, "id">): Promise<Zadanie>;
   updateZadanie(id: string, patch: Partial<Zadanie>): Promise<Zadanie>;
+
+  // Nawyki
+  getNawyki(): Promise<Nawyk[]>;
+  createNawyk(data: Omit<Nawyk, "id" | "user_id" | "utworzono">): Promise<Nawyk>;
+  updateNawyk(id: string, patch: Partial<Nawyk>): Promise<Nawyk>;
+  deleteNawyk(id: string): Promise<void>;
+  getWpisyNawykow(od: string, doDaty: string): Promise<WpisNawyku[]>;
+  ustawWpisNawyku(nawykId: string, data: string, wykonano: boolean): Promise<WpisNawyku>;
 
   // Oferty
   getOferty(): Promise<Oferta[]>;

@@ -9,6 +9,8 @@ import type {
   TypPliku,
   Wywiad,
   Zadanie,
+  Nawyk,
+  WpisNawyku,
 } from "../types";
 import type { DataSource } from "./index";
 import {
@@ -35,6 +37,8 @@ interface Baza {
   zadania: Zadanie[];
   oferty: Oferta[];
   pliki: Plik[];
+  nawyki: Nawyk[];
+  wpisy_nawykow: WpisNawyku[];
 }
 
 function nowyId(prefix: string): string {
@@ -43,12 +47,31 @@ function nowyId(prefix: string): string {
 
 function loadBaza(): Baza {
   if (typeof window === "undefined") {
-    return { wywiady: [], klienci: [], leady: [], zadania: [], oferty: [], pliki: [] };
+    return {
+      wywiady: [],
+      klienci: [],
+      leady: [],
+      zadania: [],
+      oferty: [],
+      pliki: [],
+      nawyki: [],
+      wpisy_nawykow: [],
+    };
   }
   const raw = window.localStorage.getItem(DB_KEY);
   if (raw) {
     try {
-      return JSON.parse(raw) as Baza;
+      const parsed = JSON.parse(raw) as Partial<Baza>;
+      return {
+        wywiady: parsed.wywiady ?? [],
+        klienci: parsed.klienci ?? [],
+        leady: parsed.leady ?? [],
+        zadania: parsed.zadania ?? [],
+        oferty: parsed.oferty ?? [],
+        pliki: parsed.pliki ?? [],
+        nawyki: parsed.nawyki ?? [],
+        wpisy_nawykow: parsed.wpisy_nawykow ?? [],
+      };
     } catch {
       // uszkodzony zapis — odtwórz z seeda
     }
@@ -60,6 +83,8 @@ function loadBaza(): Baza {
     zadania: structuredClone(SEED_ZADANIA),
     oferty: structuredClone(SEED_OFERTY),
     pliki: [],
+    nawyki: [],
+    wpisy_nawykow: [],
   };
   window.localStorage.setItem(DB_KEY, JSON.stringify(baza));
   return baza;
@@ -288,6 +313,71 @@ export class MockDataSource implements DataSource {
     baza.zadania[idx] = { ...baza.zadania[idx], ...patch };
     saveBaza(baza);
     return baza.zadania[idx];
+  }
+
+  async getNawyki(): Promise<Nawyk[]> {
+    const u = await this.user();
+    if (!u) return [];
+    return loadBaza().nawyki.filter((n) => n.user_id === u.id && n.aktywny);
+  }
+
+  async createNawyk(data: Omit<Nawyk, "id" | "user_id" | "utworzono">): Promise<Nawyk> {
+    const u = await this.user();
+    if (!u) throw new Error("Brak sesji");
+    const nawyk: Nawyk = {
+      ...data,
+      id: nowyId("n"),
+      user_id: u.id,
+      utworzono: new Date().toISOString(),
+    };
+    const baza = loadBaza();
+    baza.nawyki.unshift(nawyk);
+    saveBaza(baza);
+    return nawyk;
+  }
+
+  async updateNawyk(id: string, patch: Partial<Nawyk>): Promise<Nawyk> {
+    const baza = loadBaza();
+    const idx = baza.nawyki.findIndex((n) => n.id === id);
+    if (idx === -1) throw new Error(`Nawyk ${id} nie istnieje`);
+    baza.nawyki[idx] = { ...baza.nawyki[idx], ...patch };
+    saveBaza(baza);
+    return baza.nawyki[idx];
+  }
+
+  async deleteNawyk(id: string): Promise<void> {
+    const baza = loadBaza();
+    baza.nawyki = baza.nawyki.filter((n) => n.id !== id);
+    baza.wpisy_nawykow = baza.wpisy_nawykow.filter((w) => w.nawyk_id !== id);
+    saveBaza(baza);
+  }
+
+  async getWpisyNawykow(od: string, doDaty: string): Promise<WpisNawyku[]> {
+    const u = await this.user();
+    if (!u) return [];
+    return loadBaza().wpisy_nawykow.filter(
+      (w) => w.user_id === u.id && w.data >= od && w.data <= doDaty
+    );
+  }
+
+  async ustawWpisNawyku(nawykId: string, data: string, wykonano: boolean): Promise<WpisNawyku> {
+    const u = await this.user();
+    if (!u) throw new Error("Brak sesji");
+    const baza = loadBaza();
+    const idx = baza.wpisy_nawykow.findIndex(
+      (w) => w.nawyk_id === nawykId && w.data === data && w.user_id === u.id
+    );
+    const wpis: WpisNawyku = {
+      id: idx === -1 ? nowyId("wn") : baza.wpisy_nawykow[idx].id,
+      nawyk_id: nawykId,
+      user_id: u.id,
+      data,
+      wykonano,
+    };
+    if (idx === -1) baza.wpisy_nawykow.push(wpis);
+    else baza.wpisy_nawykow[idx] = wpis;
+    saveBaza(baza);
+    return wpis;
   }
 
   async getOferty(): Promise<Oferta[]> {
