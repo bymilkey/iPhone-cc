@@ -1,90 +1,54 @@
 "use client";
 
-import { Kalendarz } from "@/components/dashboard/Kalendarz";
-import { KartyStatystyk } from "@/components/dashboard/KartyStatystyk";
-import { ListaWywiadow } from "@/components/dashboard/ListaWywiadow";
-import { Zadania } from "@/components/dashboard/Zadania";
-import { getDataSource } from "@/lib/data";
-import type { Klient, Wywiad, Zadanie } from "@/lib/types";
-import { Plus } from "lucide-react";
-import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { PanelNawykow } from "@/components/nawyki/PanelNawykow";
 import { useUser } from "@/components/UserContext";
+import { getDataSource } from "@/lib/data";
+import { dniWstecz } from "@/lib/nawyki";
+import type { Nawyk, WpisNawyku } from "@/lib/types";
+import { useCallback, useEffect, useState } from "react";
 
 export default function Dashboard() {
-  const router = useRouter();
   const user = useUser();
-  const [wywiady, setWywiady] = useState<Wywiad[]>([]);
-  const [klienci, setKlienci] = useState<Map<string, Klient>>(new Map());
-  const [zadania, setZadania] = useState<Zadanie[]>([]);
-  const [tworzy, setTworzy] = useState(false);
+  const [nawyki, setNawyki] = useState<Nawyk[]>([]);
+  const [wpisy, setWpisy] = useState<WpisNawyku[]>([]);
 
   const odswiez = useCallback(async () => {
     const ds = getDataSource();
-    const [w, k, z] = await Promise.all([ds.getWywiady(), ds.getKlienci(), ds.getZadania()]);
-    setWywiady(w);
-    setKlienci(new Map(k.map((x) => [x.id, x])));
-    setZadania(z);
+    const dni = dniWstecz(7);
+    const [n, w] = await Promise.all([ds.getNawyki(), ds.getWpisyNawykow(dni[0], dni[dni.length - 1])]);
+    setNawyki(n);
+    setWpisy(w);
   }, []);
 
-  useEffect(() => {
-    void odswiez();
-  }, [odswiez]);
+  useEffect(() => { void odswiez(); }, [odswiez]);
 
-  async function nowyWywiad() {
-    setTworzy(true);
-    const wywiad = await getDataSource().createWywiad();
-    router.push(`/wywiad/${wywiad.id}/kreator`);
+  async function toggle(nawyk: Nawyk, wykonano: boolean) {
+    const dzis = dniWstecz(1)[0];
+    await getDataSource().ustawWpisNawyku(nawyk.id, dzis, wykonano);
+    await odswiez();
   }
 
-  async function przelaczZadanie(z: Zadanie) {
-    await getDataSource().updateZadanie(z.id, {
-      status: z.status === "otwarte" ? "zrobione" : "otwarte",
-    });
-    void odswiez();
+  async function zapisz(data: Omit<Nawyk, "id" | "user_id" | "utworzono">, id?: string) {
+    const ds = getDataSource();
+    if (id) await ds.updateNawyk(id, data);
+    else await ds.createNawyk(data);
+    await odswiez();
   }
 
-  const wywiadyMapa = new Map(wywiady.map((w) => [w.id, w]));
+  async function usun(nawyk: Nawyk) {
+    if (window.confirm(`Usunąć nawyk „${nawyk.nazwa}”?`)) {
+      await getDataSource().deleteNawyk(nawyk.id);
+      await odswiez();
+    }
+  }
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">
-            Dzień dobry{user ? `, ${user.imie_nazwisko.split(" ")[0]}` : ""}
-          </h1>
-          <p className="text-sm text-ink-500">
-            {new Date().toLocaleDateString("pl-PL", {
-              weekday: "long",
-              day: "numeric",
-              month: "long",
-            })}
-          </p>
-        </div>
-        <button
-          onClick={nowyWywiad}
-          disabled={tworzy}
-          className="flex min-h-[56px] items-center gap-2 rounded-2xl bg-gold-500 px-6 text-lg font-semibold text-navy-950 shadow-[0_8px_30px_rgba(212,168,67,0.25)] transition-transform hover:bg-gold-400 active:scale-[0.97] disabled:opacity-50"
-        >
-          <Plus size={24} strokeWidth={2.5} />
-          {tworzy ? "Tworzenie…" : "Nowy wywiad"}
-        </button>
-      </div>
-
-      <KartyStatystyk wywiady={wywiady} zadania={zadania} />
-
-      <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
-        <ListaWywiadow wywiady={wywiady} klienci={klienci} />
-        <div className="space-y-8">
-          <Kalendarz wywiady={wywiady} klienci={klienci} />
-          <Zadania
-            zadania={zadania}
-            wywiady={wywiadyMapa}
-            klienci={klienci}
-            onToggle={przelaczZadanie}
-          />
-        </div>
-      </div>
+    <div className="space-y-7">
+      <header>
+        <p className="text-sm text-ink-500">{new Date().toLocaleDateString("pl-PL", { weekday: "long", day: "numeric", month: "long" })}</p>
+        <h1 className="mt-1 text-2xl font-semibold sm:text-3xl">Dzień dobry{user ? `, ${user.imie_nazwisko.split(" ")[0]}` : ""} <span aria-hidden="true">👋</span></h1>
+      </header>
+      <PanelNawykow nawyki={nawyki} wpisy={wpisy} onToggle={toggle} onSave={zapisz} onDelete={usun} />
     </div>
   );
 }
